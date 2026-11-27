@@ -14,7 +14,7 @@ SELECT * FROM retail_sales;
 -- 4. Remove Any Columns
 
 
--- Cek Konsistensi penulisan 
+-- Standardizing Data: untuk melihat apakah ada penulisan yang salah
 SELECT DISTINCT Category FROM retail_sales_staging;
 SELECT DISTINCT Payment_Method FROM retail_sales_staging;
 SELECT DISTINCT Location FROM retail_sales_staging;
@@ -47,26 +47,6 @@ WITH check_duplicate AS (
 )
 DELETE FROM check_duplicate
 WHERE row_num > 1;
-
-
--- Standardizing Data: untuk melihat apakah ada penulisan yang salah
-SELECT DISTINCT
-	Customer_ID
-FROM retail_sales_staging;
-
-SELECT DISTINCT 
-	Payment_Method
-FROM retail_sales_staging;
-
-SELECT DISTINCT 
-	Location
-FROM retail_sales_staging;
-
-SELECT DISTINCT 
-	Item
-FROM retail_sales_staging
-ORDER BY Item;
-
 
 
 -- Delete Data yang bernilai NULL (Pastikan menghapus data yang tidak dapat dipertahankan)
@@ -135,7 +115,6 @@ JOIN daftar_item AS  tabel_acuan
 	ON tabel_utama.Category = tabel_acuan.Category
 AND tabel_utama.Price_Per_Unit = tabel_acuan.Price_Per_Unit
 WHERE tabel_utama.Item IS NULL;
-
 
 -- Ubah NULL pada Discount_Applied menjadi 0
 ALTER TABLE retail_sales_staging
